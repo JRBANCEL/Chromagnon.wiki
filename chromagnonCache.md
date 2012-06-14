@@ -1,4 +1,6 @@
-chromagnonCache.py is in charge of parsing Chrome cache.
+## **chromagnonCache.py** is in charge of parsing Chrome cache.
+
+### What is Chrome Cache ?
 
 Chrome cache is a set of files in the same directory :
 * **index** : a hash table of the _url_ of the object stored in it. [SuperFastHash](https://github.com/JRBANCEL/PySuperFastHash) is the hash function used.
