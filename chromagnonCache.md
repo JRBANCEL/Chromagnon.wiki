@@ -1,8 +1,20 @@
-## **chromagnonCache.py** is in charge of parsing Chrome cache.
+## What is Chrome/Chromium Cache ?
 
-### What is Chrome Cache ?
-
+### Structure
 Chrome cache is a set of files in the same directory :
 * **index** : a hash table of the _url_ of the object stored in it. [SuperFastHash](https://github.com/JRBANCEL/PySuperFastHash) is the hash function used.
 * **data_n** : files storing small objects (blocks are 256B, 1024B or 4096B)
 * **f_xxxxxx** : big objects are stored in their own files
+
+### Location
+* **Unix** : ~/.cache/chromium/Default/Cache
+* **Windows** : TODO
+* **Mac OS X** : TODO
+
+## How to use ChromagnonCache ?
+
+### Print all the cache entries
+> python chromagnonCache.py _path_to_cache_directory_
+
+### Export the whole cache to a directory to browse it with a web browser
+> python chromagnonCache.py _path_to_directory_ -o _path_to_export_
