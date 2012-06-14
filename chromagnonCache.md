@@ -17,4 +17,8 @@ Chrome cache is a set of files in the same directory :
 > python chromagnonCache.py _path_to_cache_directory_
 
 ### Export the whole cache to a directory to browse it with a web browser
-> python chromagnonCache.py _path_to_directory_ -o _path_to_export_
+> python chromagnonCache.py _path_to_cache_directory_ -o _path_to_export_directory_
+
+### Export the whole cache to **log2timeline** csv format
+> python chromagnonCache.py _path_to_cache_directory_ -l2t > l2t_cache.csv
+> log2timeline -f l2t_csv l2t_cache.csv
