@@ -1,3 +1,8 @@
-Chromagnon is a set of small tools dedicated to Chrome/Chromium forensic.
+Chromagnon is a set of small tools dedicated to _Chrome_/_Chromium_ forensic.
+
+* chromagnonHistory parses Chrome history file
+* chromagnonCache parses Chrome cache files
+* chromagnonVisitedLinks parses visited links file
+
 
 
