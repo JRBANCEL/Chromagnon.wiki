@@ -21,4 +21,7 @@ Chrome cache is a set of files in the same directory :
 
 ### Export the whole cache to **log2timeline** csv format
 > python chromagnonCache.py _path_to_cache_directory_ -l2t > l2t_cache.csv
-> log2timeline -f l2t_csv l2t_cache.csv
+log2timeline -f l2t_csv l2t_cache.csv
+
+## Known problems
+* Each entry does bookkeeping in a structure named **Rankings** : ChromagnonCache doesn't take that into account for the moment.
