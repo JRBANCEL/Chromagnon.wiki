@@ -12,6 +12,8 @@ Chrome cache is a set of files in the same directory :
 * **Mac OS X** : TODO
 
 ## How to use ChromagnonCache ?
+You can display the help
+> python chromagnonCache.py -h
 
 ### Print all the cache entries
 > python chromagnonCache.py _path_to_cache_directory_
