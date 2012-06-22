@@ -12,4 +12,4 @@ Chrome visited links is a file. It is a hash table using open hashing. **MD5** i
 
 ## How to use ChromagnonCache ?
 
-> python chromagnonVisitedLinks.py "http://www.google.com/" "http://www.facebook.com/"
+> python chromagnonVisitedLinks.py ".../Default/Visited Links" "http://www.google.com/" "http://www.facebook.com/"
