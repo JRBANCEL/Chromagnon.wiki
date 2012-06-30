@@ -4,5 +4,6 @@ Chromagnon is a set of small tools dedicated to _Chrome_/_Chromium_ forensic.
 * [ChromagnonCache](https://github.com/JRBANCEL/Chromagnon/wiki/ChromagnonCache-=-chromagnonCache.py) parses Chrome history file parses Chrome cache files
 * [ChromagnonVisitedLinks](https://github.com/JRBANCEL/Chromagnon/wiki/ChromagnonVisitedLinks-=-chromagnonVisitedLinks.py) can verify if urls are in Chrome Visited Links file
 
-
+## Requirements
+* Python 2.7
 
