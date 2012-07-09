@@ -24,16 +24,16 @@ For the moment it uses only **urls** and **visits** tables.
 
 ### Default usage
 Displays **visit time**, **visit count** and **url** separated by '\t'.
-> python chromagnonHistory .../Default/History
+> python chromagnonHistory.py .../Default/History
 
 ### Change separator
 **-d** or **-delimiter** flag allows to change the delimiter used in the display.
-> python chromagnonHistory .../Default/History -d '|'
+> python chromagnonHistory.py .../Default/History -d '|'
 
 ### Specify a time window
 You can choose to extract only a time window by using **-s**/**-start** and **-e**/**-end** flags. The available formats are **'m/d/Y H:M:S'** or **'m/d/Y'**.
 
-> python chromagnonHistory .../Default/History -s '08/04/2011' -e '01/07/2012 15:30:00'
+> python chromagnonHistory.py .../Default/History -s '08/04/2011' -e '01/07/2012 15:30:00'
 
 ### Specify output format
 Use **-f**/**-format** flag.
@@ -42,7 +42,7 @@ Use **-f**/**-format** flag.
 * **csv** : classical csv
 * **json** : classical json
 
-> python chromagnonHistory .../Default/History -f column
+> python chromagnonHistory.py .../Default/History -f column
 
 ### Specify fields to display
 It is possible to choose which field to display with the **-c**/**-column** flag. Here are the available fields :
@@ -57,15 +57,15 @@ It is possible to choose which field to display with the **-c**/**-column** flag
 * lv : Last Visit Time
 * cc : Check if page is present in the Cache (Need to specify cache directory via -cache)
 
-> python chromagnonHistory .../Default/History -c vt tl u lv
+> python chromagnonHistory.py .../Default/History -c vt tl u lv
 
 Be careful, the argument parser thinks that a path is a field if it is after **-c** flags. For example, this won't work. Any idea ?
 
-> python chromagnonHistory -c vt tl u lv .../Default/History
+> python chromagnonHistory.py -c vt tl u lv .../Default/History
 
 ### Shrink url
 As urls are sometimes very long, it is better to cut them for display. It can be done by using **-ul**/**-urlLength**. 
 
-> python chromagnonHistory .../Default/History -c vt tl u lv -ul 50
+> python chromagnonHistory.py .../Default/History -c vt tl u lv -ul 50
 
 The previous line will cut urls longer than 50 caracters.
