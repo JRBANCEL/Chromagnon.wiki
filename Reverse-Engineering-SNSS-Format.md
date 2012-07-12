@@ -59,4 +59,7 @@ Of course, when the file is read the size of each **SessionCommand** is needed. 
 Given these informations it is trivial to extract a list a commands from a SNSS file. The hardest part is to give a meaning to these commands.
 
 ## Parsing SessionCommand
-As said in the description
+As said in the description **SessionCommand** structure is a general purpose structure : its content can be anything. Nevertheless, there are two main categories of content : 
+* The content mapped from a C structure
+* A Pickle (serialized object)
+
