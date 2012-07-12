@@ -28,3 +28,35 @@ static const int32 kFileSignature = 0x53534E53;
 ```c
 static const int32 kFileCurrentVersion = 1;
 ```
+
+### Session Command
+It is described in _chrome/browser/sessions/session_command.h_.
+```c
+// SessionCommand contains a command id and arbitrary chunk of data. The id 
+// and chunk of data are specific to the service creating them. 
+```
+
+```
++------------+--------------+
+| Command Id |    Content   |
++------------+--------------+
+ <= 8 bits => <= Variable =>
+```
+
+* **Command Id** is **uint8**
+* **Content** can be raw data (mmap of a C structure) or a **Pickle** (serialized data)
+
+#### Storage
+Of course, when the file is read the size of each **SessionCommand** is needed. That is why the size of the command is written just before the command in the file on 16 bits (**uint16**).
+
+```
++--------------+------------+--------------+
+| Command Size | Command Id |    Content   |
++--------------+------------+--------------+
+ <= 16 bits  => <= 8 bits => <= Variable =>
+```
+
+Given these informations it is trivial to extract a list a commands from a SNSS file. The hardest part is to give a meaning to these commands.
+
+## Parsing SessionCommand
+As said in the description
