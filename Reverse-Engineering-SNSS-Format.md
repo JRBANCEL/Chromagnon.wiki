@@ -63,3 +63,18 @@ As said in the description **SessionCommand** structure is a general purpose str
 * The content mapped from a C structure
 * A Pickle (serialized object)
 
+### Content mapped from a C structure
+
+You need to identify the structure in the code associated with the **Command Id**. For exemple a **CommandTabClosed** uses the **ClosedPayload** structure defined as follow in _chrome/browser/sessions/session_service.cc_:
+
+```c
+struct ClosedPayload {
+   SessionID::id_type id;
+   int64 close_time;
+};
+```
+**SessionID::id_type** is defined in _chrome/browser/sessions/session_command.h_:
+
+```c
+typedef uint8 id_type;
+```
