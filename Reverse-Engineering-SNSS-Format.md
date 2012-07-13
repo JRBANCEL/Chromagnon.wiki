@@ -72,6 +72,10 @@ struct ClosedPayload {
    SessionID::id_type id;
    int64 close_time;
 };
+struct IDAndIndexPayload {
+   SessionID::id_type id;
+   int32 index;
+};
 ```
 **SessionID::id_type** is defined in _chrome/browser/sessions/session_command.h_:
 
@@ -80,6 +84,9 @@ typedef uint8 id_type;
 ```
 
 There are plenty of such structure defined in _chrome/browser/sessions/session_service.cc_. 
+
+#### Alignment
+It took some time to realize that because of memory alignment a structure like **IDAndIndexPayload** takes 8bits and not 6bits.
 
 ### Content as a Pickle
 Everything needed to understand how pickle object are designed is in _base/pickle.*_.
