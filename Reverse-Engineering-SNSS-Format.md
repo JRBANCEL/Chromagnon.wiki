@@ -103,6 +103,6 @@ A pickle storing an **Int**, a **String** and a **Boolean** looks like that :
 +-----+-------------+--------+------+
 ```
 
-Currently my problem is that reading Ints doesn't work correctly. There are probably alignment issues...
+Currently my problem is that reading Ints doesn't work correctly. There are probably alignment issues... So I am designing a prototype in C and it works much better...
 
 
