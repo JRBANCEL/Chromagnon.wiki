@@ -78,3 +78,31 @@ struct ClosedPayload {
 ```c
 typedef uint8 id_type;
 ```
+
+There are plenty of such structure defined in _chrome/browser/sessions/session_service.cc_. 
+
+### Content as a Pickle
+Everything needed to understand how pickle object are designed is in _base/pickle.*_.
+
+#### Header
+```c
+struct Header {
+    uint32 payload_size;
+};
+```
+The payload size is defined in the header in order to have a customizable header size. 
+Indeed, the payload offset in raw data is pickle_size - payload_size.
+
+#### Data
+Every basic type can be written in a Pickle : Boolean, Int, String, etc...
+Simple types are directly written and Strings are preceded by their size.
+A pickle storing an Int, a String and a Boolean looks like that :
+```
++-----+-------------+--------+------+
+| Int | String Size | String | Bool |
++-----+-------------+--------+------+
+```
+
+Currently my problem is that reading Ints doesn't work correctly. There are probably alignment issues...
+
+
