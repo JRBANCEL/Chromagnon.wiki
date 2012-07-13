@@ -105,4 +105,42 @@ A pickle storing an **Int**, a **String** and a **Boolean** looks like that :
 
 Every object smaller than 32 bits is written on 32 bits. It has to be taken into account while reading (reading uint8, uint16 for example).
 
+#### CommandUpdateTabNavigation
+This command uses a pickle object. I have implemented a basic pickle parser. It half works : I can read correctly two integers and a string. Then there is a **String16**. It is a **String** where characters are stored on 16bits. I am not sure if it is like **utf-16**. Decoding as **utf-16** using Python works most of the time...
 
+The current problem is that the number giving the size of the string is sometimes obviously wrong : for example the size is bigger than the size of the Pickle payload itself... I don't know where it comes from.
+
+For the moment I am able to retrieve :
+* Tab ID
+* Index
+* Url in the tab
+* Sometimes the title
+
+Here is an example from my **Current Session** file.
+
+```
+dataSize: 1258, payloadSize: 1254, payloadStart: 4
+Tab Id: 150
+Index: 3
+Url: http://www.freebsd.org/cgi/cvsweb.cgi/ports/www/py-mechanize/
+Title: None
+----------------------------
+dataSize: 6513, payloadSize: 6509, payloadStart: 4
+Tab Id: 206
+Index: 2
+Url: http://code.activestate.com/recipes/410662-a-function-to-check-if-a-number-is-prime/
+Title: A function to check if a number is prime « Python recipes « ActiveState Code
+----------------------------
+dataSize: 6604, payloadSize: 6600, payloadStart: 4
+Tab Id: 206
+Index: 3
+Url: http://www.programme-tv.net/
+Title: Votre programme TV avec Télé Loisirs : le programme télévision grandes chaînes, TNT et câble
+----------------------------
+dataSize: 11528, payloadSize: 11524, payloadStart: 4
+Tab Id: 206
+Index: 4
+Url: http://www.programme-tv.net/programme/programme-tnt.html
+Title: Programme TNT : les 18 chaînes du programme TV TNT
+```
+My current goal is to understand why the size of the second string is wrong.
