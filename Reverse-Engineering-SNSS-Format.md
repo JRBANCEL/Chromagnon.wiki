@@ -96,7 +96,7 @@ Indeed, the payload offset in raw data is pickle_size - payload_size.
 #### Data
 Every basic type can be written in a Pickle : Boolean, Int, String, etc...
 Simple types are directly written and Strings are preceded by their size.
-A pickle storing an Int, a String and a Boolean looks like that :
+A pickle storing an **Int**, a **String** and a **Boolean** looks like that :
 ```
 +-----+-------------+--------+------+
 | Int | String Size | String | Bool |
