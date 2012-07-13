@@ -86,7 +86,13 @@ typedef uint8 id_type;
 There are plenty of such structure defined in _chrome/browser/sessions/session_service.cc_. 
 
 #### Alignment
-It took some time to realize that because of memory alignment a structure like **IDAndIndexPayload** takes 8bits and not 6bits.
+It took some time to realize that because of memory alignment a structure like **IDAndIndexPayload** takes 8Bytes and not 6Bytes.
+
+A strange thing is the following structure being mapped on 8Bytes and not 1Bytes as I would have expected it. Maybe I missed something.
+
+```c
+SessionID::id_type payload[] = { window_id.id(), tab_id.id() };
+```
 
 ### Content as a Pickle
 Everything needed to understand how pickle object are designed is in _base/pickle.*_.
