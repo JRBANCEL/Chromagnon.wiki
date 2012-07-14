@@ -95,7 +95,7 @@ SessionID::id_type payload[] = { window_id.id(), tab_id.id() };
 ```
 
 ```c
-struct PinnedStatePayload {                                                                                                                                                      
+struct PinnedStatePayload {
    SessionID::id_type tab_id;
    bool pinned_state;
 };
