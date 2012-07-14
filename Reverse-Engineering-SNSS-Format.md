@@ -88,10 +88,17 @@ There are plenty of such structure defined in _chrome/browser/sessions/session_s
 #### Alignment
 It took some time to realize that because of memory alignment a structure like **IDAndIndexPayload** takes 8Bytes and not 6Bytes.
 
-A strange thing is the following structure being mapped on 8Bytes and not 1Bytes as I would have expected it. Maybe I missed something.
+A strange thing is the following structures being mapped on 8Bytes and not 4Bytes as I would have expected it. Maybe I missed something.
 
 ```c
 SessionID::id_type payload[] = { window_id.id(), tab_id.id() };
+```
+
+```c
+struct PinnedStatePayload {                                                                                                                                                      
+   SessionID::id_type tab_id;
+   bool pinned_state;
+};
 ```
 
 ### Content as a Pickle
